@@ -5,7 +5,8 @@ import (
 )
 
 func VersionMessage() string {
-	msg := fmt.Sprint("version 1.0.0 of the application")
+	version := "1.0.0"
+	msg := fmt.Sprint("version ", version, " of the application")
 	return msg
 }
 

@@ -1,14 +1,15 @@
 package main
 
 import (
-	"log"
+	"fmt"
 	"testing"
 )
 
 func TestVersionMessage(t *testing.T) {
-	expected := "version 1.0.0 of the application"
+	version := "1.0.1"
+	expected := fmt.Sprintf("version %s of the application", version)
 	actual := VersionMessage()
 	if expected != actual {
-		log.Printf("expeted value : %v got value: %v", expected, actual)
+		t.Errorf("\nexpected: %q,\ngot: %q", expected, actual)
 	}
 }
