@@ -12,7 +12,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: 'go.mod'
+          go-version-file: 'go.mod'
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
@@ -29,9 +29,8 @@ jobs:
     - name: go setup
       uses: actions/setup-go@v7
       with:
-        go-version-file: '.go.mod'
-    - run : go version
-    
+        go-version-file: 'go.mod'
+      
     - name: run test file
       run: go test ./cmd/chprobe
 
