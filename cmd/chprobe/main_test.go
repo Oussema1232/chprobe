@@ -6,7 +6,7 @@ import (
 )
 
 func TestVersionMessage(t *testing.T) {
-	version := "1.0.1"
+	version := "1.0.0"
 	expected := fmt.Sprintf("version %s of the application", version)
 	actual := VersionMessage()
 	if expected != actual {

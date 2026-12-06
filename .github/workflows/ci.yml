@@ -1,0 +1,52 @@
+name: chprob_ci
+on: push
+
+
+jobs:
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 'go.mod'
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.13
+    
+  tests:
+    name: run tests
+    runs-on: ubuntu-latest
+    steps:
+    - name: checkout repo code
+      uses: actions/checkout@v6
+
+    - name: go setup
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: 'go.mod'
+    
+    - name: run test file
+      run: go test ./cmd/chprobe
+
+  hygiene:
+    name: hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: check file existence
+        id : check_files
+        uses: andstor/file-existence-action@v3
+        with:
+          files: '.gitignore, go.mod, README'
+
+      - name: Files exist
+        if: steps.check_files.outputs.exists == 'true'
+        # Only runs if all of the files exist
+        run: echo "All files exist!"
