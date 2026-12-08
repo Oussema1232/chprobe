@@ -1,7 +1,6 @@
 name: chprob_ci
 on: push
 
-
 jobs:
 
   lint:
@@ -43,6 +42,7 @@ jobs:
         uses: andstor/file-existence-action@v3
         with:
           files: '.gitignore, go.mod, README'
+          fail: true
 
       - name: Files exist
         if: steps.check_files.outputs.exists == 'true'
