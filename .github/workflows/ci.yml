@@ -29,7 +29,7 @@ jobs:
         go-version-file: 'go.mod'
       
     - name: run test file
-      run: go test ./cmd/chprobe
+      run: go test ./cmd/pgprobe
 
   hygiene:
     name: hygiene
